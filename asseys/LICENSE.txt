@@ -1,7 +1,0 @@
-PBR texture assets by Poly Haven, released under CC0 1.0.
-https://polyhaven.com/license
-Assets: wood_table_001, brown_mud_leaves_01, rock_face, plastered_wall_02, slate_floor, aerial_grass_rock.
-Three.js r170 and official addons: MIT license, copyright Three.js authors.
-https://github.com/mrdoob/three.js/blob/r170/LICENSE
-
-Environment: kloofendal_48d_partly_cloudy_puresky by Poly Haven, CC0 1.0.
