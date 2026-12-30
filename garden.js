@@ -1,17 +1,32 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { Reflector } from 'three/addons/Reflector.js';
+import * as THREE from './three.module-ce1fa418de.js';
+import { OrbitControls } from './OrbitControls-72dd8a10bb.js';
+import { Reflector } from './Reflector-5b2cde84c3.js';
 
-import { EffectComposer } from './vendor/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
-import { SSAOPass } from './vendor/addons/postprocessing/SSAOPass.js';
-import { OutputPass } from './vendor/addons/postprocessing/OutputPass.js';
+import { EffectComposer } from './EffectComposer-50bbdc8e4a.js';
+import { RenderPass } from './RenderPass-9c1ab86f3e.js';
+import { SSAOPass } from './SSAOPass-414d2d6514.js';
+import { OutputPass } from './OutputPass-cdab9d90ca.js';
 
-import { ShaderPass } from './vendor/addons/postprocessing/ShaderPass.js';
-import { FXAAShader } from './vendor/addons/shaders/FXAAShader.js';
-import { RGBELoader } from './vendor/addons/loaders/RGBELoader.js';
+import { ShaderPass } from './ShaderPass-179923093a.js';
+import { FXAAShader } from './FXAAShader-f9d89e30c6.js';
+import { RGBELoader } from './RGBELoader-3f0b5d6f56.js';
 
 // A repeatable, entirely local garden. Dimensions are metres.
+const boot=window.gardenBoot;
+boot.step('正在初始化 WebGL 2');
+const unavailable=[];
+const assetRoot='./';
+async function optionalAsset(load,name){
+ let timer;
+ try{
+  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('下载超时')),30000)});
+  return await Promise.race([load(assetRoot+name),timeout]);
+ }catch(error){
+  unavailable.push(name);
+  console.warn('资源不可用，启用默认材质或照明',name,error);
+  return null;
+ }finally{clearTimeout(timer)}
+}
 let seed=8743; const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
 const rand=(a,b)=>a+(b-a)*rnd(), pick=a=>a[Math.floor(rnd()*a.length)];
 const clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp;
@@ -24,14 +39,26 @@ document.querySelector('#scene').appendChild(renderer.domElement);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.08,180);
 camera.position.set(28,21,31);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(-.1,1,-1);controls.enableDamping=true;controls.dampingFactor=.065;controls.minDistance=2.5;controls.maxDistance=64;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.12;controls.zoomSpeed=.7;controls.panSpeed=.6;if(innerWidth/innerHeight<.8){camera.fov=58;camera.position.multiplyScalar(1.3);camera.updateProjectionMatrix();}
-const pmrem=new THREE.PMREMGenerator(renderer);const hdri=await new RGBELoader().loadAsync('./assets/overcast-sky.hdr');scene.environment=pmrem.fromEquirectangular(hdri).texture;scene.environmentIntensity=.6;hdri.dispose();pmrem.dispose();
+boot.step('正在载入天空与材质');
+const skyRequest=optionalAsset(async url=>{
+ const response=await fetch(url);
+ if(!response.ok||response.headers.get('content-type')?.includes('text/html')){
+  throw new Error('天空贴图返回了错误内容 · HTTP '+response.status);
+ }
+ const {data,width,height,type}=new RGBELoader().parse(await response.arrayBuffer());
+ const sky=new THREE.DataTexture(data,width,height,THREE.RGBAFormat,type);
+ sky.colorSpace=THREE.LinearSRGBColorSpace;
+ sky.minFilter=sky.magFilter=THREE.LinearFilter;
+ sky.flipY=true;sky.needsUpdate=true;
+ return sky;
+},'overcast-sky.hdr');
 const hemi=new THREE.HemisphereLight(0xd6e4e5,0x4c5840,2.5);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffeed5,3.2);sun.position.set(-15,27,12);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-25,right:25,top:22,bottom:-22,near:1,far:80});sun.shadow.normalBias=.035;sun.shadow.bias=-.00015;sun.shadow.radius=4;scene.add(sun);
 const fill=new THREE.DirectionalLight(0xc5dbec,.65);fill.position.set(15,13,-15);scene.add(fill);
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;const skyDay=new THREE.Color('#dce3da'),skyNight=new THREE.Color('#142630');scene.background=skyDay.clone();scene.fog=new THREE.FogExp2(skyDay,.007);
 
 // Spatially resolved grain, pores, mortar, moss and weathering feed both PBR
-// base colour and independent roughness/bump maps. No runtime asset requests.
+// base colour and independent roughness/bump maps when photo maps are absent.
 function textureSet(type,base,size=512){
  const c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d');
  const im=ctx.createImageData(size,size);let rgb;
@@ -73,8 +100,46 @@ const leaves=['#536c35','#617b42','#3c5c34','#78914d','#465f31','#7c8750'].map(c
 const bambooLeaves=['#516a36','#6c8241','#82934d'].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.84,side:THREE.DoubleSide}));
 const redLeaves=['#8d5c37','#9d6c3c','#6e6937','#ab8148'].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.88,side:THREE.DoubleSide}));
 const loading=new THREE.TextureLoader();
-async function pbr(material,id,tint,repeat=1,wet=false){const textures=await Promise.all(['Diffuse','Rough','nor_gl','AO'].map(k=>loading.loadAsync(`./assets/${id}_${k}.jpg`)));textures.forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=8;});textures[0].colorSpace=THREE.SRGBColorSpace;material.map=textures[0];material.roughnessMap=textures[1];material.normalMap=textures[2];material.aoMap=textures[3];material.aoMapIntensity=.6;material.normalScale=new THREE.Vector2(.4,.4);material.bumpMap=null;material.color.set(tint);material.roughness=wet?.53:.95;material.needsUpdate=true;}
+const mapsByName=new Map(), variants=new Map();
+let finished=0;
+async function textureFor(name,repeat){
+ if(!mapsByName.has(name)){
+  mapsByName.set(name,optionalAsset(url=>loading.loadAsync(url),name).then(texture=>{
+   boot.step('正在载入材质 · '+(++finished)+' / '+mapsByName.size);
+   return texture;
+  }));
+ }
+ const source=await mapsByName.get(name);
+ if(!source)return null;
+ const key=name+':'+repeat;
+ if(!variants.has(key)){
+  const t=source.clone();
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  t.repeat.set(repeat,repeat);
+  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  if(name.endsWith('_Diffuse.jpg'))t.colorSpace=THREE.SRGBColorSpace;
+  variants.set(key,t);
+ }
+ return variants.get(key);
+}
+async function pbr(material,id,tint,repeat=1,wet=false){
+ const [diffuse,rough,normal,ao]=await Promise.all(['Diffuse','Rough','nor_gl','AO'].map(k=>textureFor(`${id}_${k}.jpg`,repeat)));
+ if(!diffuse)return;
+ material.map=diffuse;material.roughnessMap=rough;material.normalMap=normal;
+ material.aoMap=ao;material.aoMapIntensity=.6;material.normalScale=new THREE.Vector2(.4,.4);
+ if(normal)material.bumpMap=null;
+ material.color.set(tint);material.roughness=wet?.53:.95;material.needsUpdate=true;
+}
 await Promise.all([pbr(M.wood,'wood_table_001','#d3c6ae'),pbr(M.darkwood,'wood_table_001','#948a73'),pbr(M.beam,'wood_table_001','#c4b79f'),pbr(M.freshwood,'wood_table_001','#d2c4a6'),pbr(M.stone,'slate_floor','#8f9990',1,true),pbr(M.floor,'slate_floor','#b8b8a9',1,true),pbr(M.stoneLight,'slate_floor','#ccccbc'),pbr(M.rock,'rock_face','#8b9584'),pbr(M.rockDark,'rock_face','#646e56'),pbr(M.base,'rock_face','#a6ad9e',.3),pbr(M.plaster,'plastered_wall_02','#dddccf',2),pbr(M.earth,'aerial_grass_rock','#b9c5aa',.22),pbr(M.soil,'brown_mud_leaves_01','#797962',4),pbr(M.moss,'aerial_grass_rock','#879357',2)]);
+boot.step('正在准备天空光照');
+const hdri=await skyRequest;
+if(hdri){
+ const pmrem=new THREE.PMREMGenerator(renderer);
+ scene.environment=pmrem.fromEquirectangular(hdri).texture;
+ scene.environmentIntensity=.6;
+ hdri.dispose();pmrem.dispose();
+}
+boot.step('正在营造山水与屋宇');
 for(const material of [M.stone,M.floor,M.stoneLight,M.tile,M.tile2,M.tile3]){material.clearcoat=.55;material.clearcoatRoughness=.27;material.roughness*=.86;}for(const material of [M.tile,M.tile2,M.tile3])material.side=THREE.DoubleSide;
 M.wood.clearcoat=.1;M.wood.clearcoatRoughness=.50;M.wood.roughness=.75;M.ceramic.roughness=.3;M.ceramic.clearcoat=.25;M.porcelain.roughness=.26;
 const unitBox=new THREE.BoxGeometry(1,1,1),unitCylinder=new THREE.CylinderGeometry(1,1,1,14),unitSphere=new THREE.IcosahedronGeometry(1,2),sphereSmooth=new THREE.SphereGeometry(1,24,14);
@@ -329,7 +394,8 @@ $('#capture-btn').onclick=()=>{composer.render();const a=document.createElement(
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<.8?58:42;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));composer.setSize(innerWidth,innerHeight);fxaa.material.uniforms.resolution.value.set(1/(innerWidth*renderer.getPixelRatio()),1/(innerHeight*renderer.getPixelRatio()));});
 
 const stats={ready:false,frames:0,objects:0,triangles:0};window.garden={camera,scene,renderer,controls,views,toView,setWalk,toggleRoof,toggleDay,blocked,stats,get state(){return{view:activeView,walking,night,nightTarget,roofOpen,position:camera.position.toArray(),yaw,pitch};},setPerson(x,z,angle=0){setWalk(true);camera.position.set(x,2.4,z);yaw=angle;pitch=0;},setKeys(k){keys.clear();k.forEach(v=>keys.add(v));}};
-function animate(ms){requestAnimationFrame(animate);const t=ms*.001,elapsed=lastTime?t-lastTime:.016,dt=Math.min(.04,elapsed);lastTime=t;
+stats.unavailable=unavailable;
+function animate(ms){const t=ms*.001,elapsed=lastTime?t-lastTime:.016,dt=Math.min(.04,elapsed);lastTime=t;
  if(Math.abs(night-nightTarget)>.003)renderer.shadowMap.needsUpdate=true;night=lerp(night,nightTarget,1-Math.exp(-elapsed*.9));const n=night*night*(3-2*night);scene.background.copy(skyDay).lerp(skyNight,n);scene.fog.color.copy(scene.background);scene.fog.density=lerp(.007,.018,n);hemi.intensity=lerp(1.65,.42,n);sun.intensity=lerp(2.65,.40,n);sun.color.set(0xffeed5).lerp(new THREE.Color(0x8ab5d6),n);sun.position.set(lerp(-15,9,n),27,12);fill.intensity=lerp(.36,.22,n);scene.environmentIntensity=lerp(.6,.22,n);renderer.toneMappingExposure=lerp(1.15,1.14,n);ground.material.color.set('#d8dfd1').lerp(new THREE.Color('#30403c'),n);M.paperLight.emissiveIntensity=lerp(.22,2.3,n);lamps.forEach(({light,scale},i)=>light.intensity=lerp(2.1,30,n)*scale*(1+Math.sin(t*1.7+i*2)*.018));roomLights.forEach(l=>l.intensity=lerp(6,21,n));flames.forEach((f,i)=>f.scale.y=.067*(1+Math.sin(t*3+i)*.08));rainMat.opacity=lerp(.10,.12,n);water.material.uniforms.uRainTime.value=t;waterMat.uniforms.uTime.value=t;waterMat.uniforms.uNight.value=n;windUniform.value=t;
  $('#time-label').textContent=n>.5?'戌时 · 20:00':'申时 · 16:00';$('#weather-label').textContent=n>.5?'夜雨 · 灯暖':'雨后 · 薄雾';
  if(Math.abs(roofGroup.position.y-roofTarget*9)>.01)renderer.shadowMap.needsUpdate=true;roofGroup.position.y=lerp(roofGroup.position.y,roofTarget*9,1-Math.exp(-elapsed*2.5));roofGroup.visible=roofGroup.position.y<8.95;
@@ -338,6 +404,12 @@ function animate(ms){requestAnimationFrame(animate);const t=ms*.001,elapsed=last
  for(let i=0;i<dripCount;i++){let a=i*3;dripPos[a+1]-=dt*drips[i].speed;if(dripPos[a+1]<.4)dripPos[a+1]=4.55;}dripGeo.attributes.position.needsUpdate=true;
  ringMeshes.forEach(m=>{const p=(t*m.userData.speed+m.userData.phase)%1;const s=.03+p*.53;m.scale.set(s,1,s);m.material.opacity=Math.sin(p*Math.PI)*.19;});
  for(let i=0;i<90;i++){let k=i/90,a=t*.28+k*5;smokePos[i*3]=-4+Math.sin(a*2.8+k*3)*k*.12;smokePos[i*3+1]=2.36+k*.95;smokePos[i*3+2]=-9.4+Math.sin(a*1.9)*k*.06;}smokeGeo.attributes.position.needsUpdate=true;
- composer.render();stats.frames++;stats.objects=scene.children.length;stats.triangles=renderer.info.memory.geometries;if(!stats.ready&&stats.frames>2){stats.ready=true;document.body.classList.add('loaded');}
+ composer.render();stats.frames++;stats.objects=scene.children.length;stats.triangles=renderer.info.memory.geometries;
+ if(!stats.ready&&stats.frames>2){
+  stats.ready=true;boot.ready();
+  if(unavailable.length)toastText('部分资源未载入，已使用备用材质或光照 · 刷新可重试');
+ }
+ requestAnimationFrame(animate);
 }
+boot.step('正在绘制园林首帧');
 requestAnimationFrame(animate);
