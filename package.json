@@ -1,0 +1,1 @@
+{"name":"tingyu-garden","version":"1.0.0","private":true,"description":"An offline Three.js Jiangnan scholar’s garden","scripts":{"start":"node serve.cjs"}}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#d9ded6" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23885042'/%3E%3Ctext x='32' y='46' font-size='44' text-anchor='middle' fill='%23f1e5d5'%3E雨%3C/text%3E%3C/svg%3E" />
+  <title>听雨园 · 江南山水居</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+  <div id="scene" aria-label="可交互的江南私家园林三维场景"></div>
+  <div id="loader"><div class="loader-seal">雨</div><p>一庭烟雨，半卷闲书</p><span>正在营造山水 · BUILDING THE GARDEN</span><div class="load-line"><i></i></div></div>
+  <header><a class="brand" href="#" aria-label="返回园林全景"><span class="seal">听<br>雨</span><span>山水之间<small>THE SCHOLAR’S GARDEN</small></span></a><div class="top-right"><span class="live-dot"></span><span id="weather-label">雨后 · 薄雾</span><span class="top-rule"></span><button id="help-btn" aria-label="操作帮助">?</button></div></header>
+  <section class="intro"><p class="eyebrow">江 南 私 家 园 林　 /　 交 互 典 藏</p><h1>听雨园<span>一池烟水 · 三间闲居</span></h1><p class="intro-copy">循一径苔痕，入半庭烟雨。<br>在梁柱与书卷之间，重访江南日常。</p><div class="intro-line"></div><p class="caption">宋明意境 · 木构三开间 · 雨后山水</p></section>
+  <aside class="place-card" id="place-card"><div class="card-top"><span id="place-no">01 / 04</span><span class="card-mark">观 园</span></div><h2 id="place-name">庭院 · 山水相依</h2><p id="place-copy">曲水绕石，疏林映瓦。园无中轴，沿水而居，随步成景。</p><button id="enter-btn">步入堂屋 <span>↗</span></button></aside>
+  <div class="view-indicator"><span class="compass">N<i></i></span><span id="view-status">庭院环览</span><span class="tiny-dot"></span><span id="time-label">申时 · 16:00</span></div>
+  <nav class="dock" aria-label="场景操作">
+    <div class="view-tabs"><button class="active" data-view="garden"><span>◈</span>观园</button><button data-view="hall"><span>⌂</span>堂屋</button><button data-view="study"><span>▤</span>书房</button><button data-view="bedroom"><span>▥</span>卧房</button></div>
+    <span class="dock-divider"></span>
+    <button id="walk-btn" class="tool-btn" title="切换第一人称漫游（F）"><span>♙</span><b>入园漫游</b></button>
+    <button id="roof-btn" class="tool-btn" title="揭开屋顶查看木构架（R）"><span>⌑</span><b>揭顶观构</b></button>
+    <span class="dock-divider"></span>
+    <button id="day-btn" class="time-toggle" title="昼夜切换（T）"><span id="time-icon">☀</span><span id="toggle-label">日景</span><i></i><span class="moon-icon">☾</span></button>
+    <button id="sound-btn" class="icon-btn" title="开启雨声" aria-label="开启雨声">♫<span class="sound-strike"></span></button>
+    <button id="capture-btn" class="icon-btn" title="保存当前画面" aria-label="保存当前画面">▣</button>
+  </nav>
+  <footer><span>拖动旋转 <i>·</i> 滚轮缩放 <i>·</i> 右键平移</span><span>小 园 无 尽　·　移 步 异 景</span></footer>
+  <div id="walk-hint" class="hidden"><span>W A S D / 方向键 行走</span><span>拖动环顾 · Shift 快行 · Esc 退出</span></div><div id="crosshair" class="hidden"></div>
+  <div id="toast" role="status"></div>
+  <dialog id="help"><button class="close" id="close-help">×</button><p class="eyebrow">游 园 须 知</p><h2>且把脚步放慢</h2><p>拖动庭院可旋转视角，滚轮拉近细观，右键拖动可平移。</p><p>点击「堂屋 / 书房 / 卧房」抵达室内，点击「入园漫游」后，使用 WASD 或方向键行走，拖动环顾。移动端可用屏幕方向键。</p><p>「揭顶观构」可查看柱、梁、檩、椽的承接与三开间布局。点日夜按钮，欣赏雨后庭院的昼夜变化。</p><div class="help-keys"><span>F 漫游</span><span>R 揭顶</span><span>T 昼夜</span><span>H 帮助</span></div><small>此场景为参考宋明江南民居形制的艺术重构，非特定历史建筑测绘复原。</small></dialog>
+  <div id="mobile-move" class="hidden"><button data-key="KeyW">↑</button><div><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div></div>
+  <script type="module" src="./garden.js"></script>
+</body></html>
