@@ -6,35 +6,12 @@
   <meta name="theme-color" content="#d9ded6" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23885042'/%3E%3Ctext x='32' y='46' font-size='44' text-anchor='middle' fill='%23f1e5d5'%3E雨%3C/text%3E%3C/svg%3E" />
   <title>听雨园 · 江南山水居</title>
-  <style>:root{font-family:Arial,"Microsoft YaHei",sans-serif;color:#303c32;--ink:#303c32;--muted:#768073;--paper:#f1f2e9;--line:rgba(51,65,50,.17)}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#d9ded6}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid #9a583f;outline-offset:5px}button{border:0;background:none}#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}header{position:absolute;top:32px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.brand{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);font-family:Georgia,"SimSun",serif;font-size:19px;letter-spacing:5px;pointer-events:auto}.brand small{display:block;font:8px Arial;letter-spacing:2.3px;margin-top:8px}.seal{background:#885042;color:#f1e5d5;width:33px;height:42px;font:15px/17px "SimSun",serif;text-align:center;padding:4px 0;border:1px solid #81483b;outline:1px solid #885042;outline-offset:2px}.top-right{display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:2px;pointer-events:auto}.live-dot{width:5px;height:5px;border-radius:50%;background:#6e836d;box-shadow:0 0 0 4px #6e836d14}.top-rule{height:17px;width:1px;background:var(--line);margin:0 7px}#help-btn{width:25px;height:25px;border:1px solid #78817470;border-radius:50%;font:13px Georgia}.intro{position:absolute;top:22%;left:40px;pointer-events:none}.eyebrow{font-size:9px;letter-spacing:2px;color:#717b6b;margin:0 0 24px}.intro h1{font:62px/1.3 "STSong","SimSun",serif;font-weight:400;letter-spacing:13px;margin:0}.intro h1 span{display:block;font:13px/2 "SimSun",serif;letter-spacing:4px;margin-top:15px}.intro-copy{font:12px/2.2 "SimSun",serif;color:#687463;letter-spacing:2px;margin-top:25px}.intro-line{width:27px;height:1px;background:#8c9583;margin:22px 0}.caption{font-size:9px;letter-spacing:1.3px;color:#7c8578}.place-card{position:absolute;right:32px;bottom:154px;width:245px;background:rgba(244,243,232,.84);backdrop-filter:blur(18px);padding:20px 22px;border:1px solid #fff9;box-shadow:0 8px 40px #263c2c08}.card-top{display:flex;justify-content:space-between;font-size:8px;letter-spacing:2px;color:#7d8574}.card-mark{font-size:10px}.place-card h2{font:20px "SimSun",serif;letter-spacing:2px;margin:17px 0 12px}.place-card p{font:11px/1.9 "Microsoft YaHei",sans-serif;color:#7b8274;letter-spacing:.6px;margin:0}.place-card button{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:17px;padding:15px 0 0;width:100%;font-size:10px;letter-spacing:2px}.place-card button span{font-size:18px}.view-indicator{position:absolute;bottom:155px;left:40px;display:flex;align-items:center;gap:12px;font-size:9px;letter-spacing:1.5px;color:#65715f}.compass{display:inline-flex;align-items:center;flex-direction:column;font:9px Georgia;gap:4px;margin-right:8px}.compass i{display:block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:17px solid #68765f;transform:rotate(25deg)}.tiny-dot{width:2px;height:2px;background:#7a8570;border-radius:50%}.dock{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);height:64px;padding:8px 12px;display:flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(246,245,235,.93);border:1px solid #ffffffb0;box-shadow:0 7px 28px #243e2712;border-radius:4px;backdrop-filter:blur(20px)}.view-tabs{display:flex;gap:4px}.view-tabs button{padding:12px 15px;font-size:11px;letter-spacing:1px;border-radius:2px;transition:.25s}.view-tabs button span{font-size:15px;margin-right:7px}.view-tabs button.active{background:#344534;color:#f0eee1}.view-tabs button:hover:not(.active){background:#dce0d4}.dock-divider{width:1px;height:24px;background:var(--line);margin:0 5px}.tool-btn{display:flex;align-items:center;gap:8px;padding:9px 8px;font-size:11px}.tool-btn>span{font:22px Georgia}.tool-btn b{font-weight:400}.tool-btn.active{color:#9a593e}.time-toggle{display:flex;align-items:center;gap:7px;font-size:10px;padding:7px 5px}.time-toggle>span:first-child{font-size:19px}.time-toggle i{width:27px;height:15px;background:#929e83;border-radius:20px;position:relative;margin-left:3px}.time-toggle i:after{content:'';position:absolute;left:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#fff;transition:.5s}.time-toggle.night i:after{left:15px}.moon-icon{font-size:18px}.icon-btn{font-size:19px;position:relative;padding:8px}.sound-strike{position:absolute;width:18px;height:1px;background:#65715f;transform:rotate(-55deg);left:8px;top:18px}.sound-on .sound-strike{display:none}footer{position:absolute;left:40px;right:40px;bottom:23px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.5px;color:#74806b}footer i{font-style:normal;margin:0 8px;color:#9ba48f}#loader{position:fixed;inset:0;background:#e4e7dd;z-index:20;display:flex;justify-content:center;align-items:center;flex-direction:column;transition:opacity 1s,visibility 1s}.loader-seal{font:55px "SimSun",serif;border:1px solid #93624e;padding:14px 18px;color:#8a523f}.loader-seal+p{font:17px "SimSun",serif;letter-spacing:6px;margin-top:35px}#loader>span{font-size:9px;letter-spacing:2px;color:#839078;margin-top:5px}.load-line{width:160px;height:1px;background:#b6c0ab;margin-top:25px;overflow:hidden}.load-line i{display:block;height:1px;background:#596e50;animation:load 2s ease-in-out infinite}@keyframes load{from{width:0;transform:translateX(0)}to{width:160px;transform:translateX(160px)}}.loaded #loader{opacity:0;visibility:hidden}.hidden{display:none!important}#walk-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:146px;padding:10px 18px;background:#ebeee2d9;display:flex;gap:20px;font-size:10px;letter-spacing:1px;border-radius:3px}#crosshair{position:fixed;left:50%;top:50%;width:4px;height:4px;border:1px solid #ffffffe0;border-radius:50%;pointer-events:none}#toast{position:fixed;top:100px;left:50%;transform:translateX(-50%) translateY(-12px);padding:12px 22px;background:#344534e8;color:#f2eee1;font-size:11px;letter-spacing:1.4px;border-radius:3px;opacity:0;transition:.3s;pointer-events:none}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}dialog{border:1px solid #fff9;border-radius:3px;background:#eeefe5;color:var(--ink);padding:45px;width:460px;max-width:92vw;box-shadow:0 20px 150px #10201480}dialog::backdrop{background:#1c302759;backdrop-filter:blur(6px)}dialog h2{font:30px "SimSun",serif;letter-spacing:3px}dialog p{font-size:12px;line-height:2;color:#66715e}dialog small{font-size:10px;line-height:1.7;display:block;color:#8d9585;margin-top:25px}.close{position:absolute;right:18px;top:15px;font-size:25px}.help-keys{display:flex;justify-content:space-between;font-size:10px;border-top:1px solid var(--line);padding-top:20px;margin-top:25px}.walk-mode .intro{opacity:0}.walk-mode .place-card{opacity:0;pointer-events:none}.night-mode{--ink:#d6ddcd;--line:rgba(211,218,197,.2)}.night-mode header,.night-mode .intro,.night-mode footer,.night-mode .view-indicator{color:#d4ddcf}.night-mode .brand{color:#d4ddcf}.night-mode .intro-copy,.night-mode .caption,.night-mode .eyebrow{color:#a4b4a5}.night-mode .dock,.night-mode .place-card,.night-mode #walk-hint{background:#23352fe8;color:#e2e6d9;border-color:#9baa8a30}.night-mode .place-card p,.night-mode .card-top{color:#a9b7a3}.night-mode .view-tabs button.active{background:#c0c9af;color:#26382d}.night-mode .view-tabs button:hover:not(.active){background:#4a5d4a}.night-mode .sound-strike{background:#d9e0cc}.interior-view .intro{opacity:0;transition:.6s}.interior-view .place-card{bottom:160px}#mobile-move{position:absolute;bottom:180px;left:24px;text-align:center}#mobile-move button{width:43px;height:43px;background:#e4e7d9bb;margin:2px;border:1px solid #fff8;border-radius:4px;font-size:21px}@media(min-width:900px){#mobile-move{display:none!important}}@media(max-width:1100px){.intro{left:25px}.intro h1{font-size:48px}.intro-copy{font-size:11px}.dock{gap:3px;padding:7px}.view-tabs button{padding:11px 10px}.tool-btn{gap:4px;padding:8px 4px}.dock-divider{margin:0 2px}.place-card{width:210px;right:25px}.intro{top:20%}}@media(max-width:760px){header{top:24px;left:23px;right:23px}.brand{font-size:16px;gap:12px}.brand small{font-size:6px}.top-right{font-size:9px;letter-spacing:1px}.intro{top:19%;left:24px}.intro h1{font-size:43px;letter-spacing:8px}.eyebrow{font-size:7px;margin-bottom:17px}.intro h1 span{font-size:10px;letter-spacing:2px}.intro-copy,.intro-line,.caption{display:none}.place-card{display:none}.dock{bottom:52px;width:calc(100% - 32px);height:auto;justify-content:space-around;gap:0;padding:8px 5px}.view-tabs{gap:0}.view-tabs button{padding:9px 9px;font-size:10px}.view-tabs button span{display:none}.tool-btn b{display:none}.tool-btn{padding:7px}.tool-btn>span{font-size:22px}.time-toggle{gap:4px}.time-toggle i,.moon-icon,#toggle-label,.dock-divider,.icon-btn{display:none}footer{left:23px;right:23px;bottom:20px;font-size:7px;letter-spacing:.5px}footer>span:last-child{display:none}.view-indicator{left:23px;bottom:123px;font-size:8px}.compass{display:none}#walk-hint{bottom:126px;flex-direction:column;gap:6px;width:max-content;font-size:9px}#toast{max-width:90vw;width:max-content;font-size:10px}.intro{pointer-events:none}}
-.interior-view header .brand,.interior-view .top-right,.interior-view .view-indicator,.interior-view footer{color:#e3e7d7;text-shadow:0 1px 5px #16221a}.interior-view #help-btn{border-color:#cdd8c4}.interior-view .place-card{background:#eeeee3db}.night-mode.interior-view .place-card{background:#23352fe8}
-</style>
-  <link rel="modulepreload" href="./three.module-ce1fa418de.js">
-  <link rel="modulepreload" href="./OrbitControls-72dd8a10bb.js">
-  <link rel="modulepreload" href="./Reflector-5b2cde84c3.js">
-  <link rel="modulepreload" href="./CopyShader-4e3346db19.js">
-  <link rel="modulepreload" href="./Pass-2309b765d9.js">
-  <link rel="modulepreload" href="./ShaderPass-179923093a.js">
-  <link rel="modulepreload" href="./MaskPass-b68f76eeaa.js">
-  <link rel="modulepreload" href="./EffectComposer-50bbdc8e4a.js">
-  <link rel="modulepreload" href="./RenderPass-9c1ab86f3e.js">
-  <link rel="modulepreload" href="./SimplexNoise-9b8d541b77.js">
-  <link rel="modulepreload" href="./SSAOShader-66aa6c9876.js">
-  <link rel="modulepreload" href="./SSAOPass-414d2d6514.js">
-  <link rel="modulepreload" href="./OutputShader-4944cecd49.js">
-  <link rel="modulepreload" href="./OutputPass-cdab9d90ca.js">
-  <link rel="modulepreload" href="./FXAAShader-f9d89e30c6.js">
-  <link rel="modulepreload" href="./RGBELoader-3f0b5d6f56.js">
-  <link rel="modulepreload" href="./garden-aa9ddf4d16.js">
-  <style>
-    #loader>span{font-size:12px;color:#485c47;max-width:min(86vw,520px);text-align:center;line-height:1.8;overflow-wrap:anywhere}
-    #loader.failed .load-line{display:none}
-    #retry{padding:10px 22px;color:#f4f1e5;background:#3d503f;letter-spacing:2px;margin-top:22px;font-size:13px;border-radius:3px}
-  </style>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
 </head>
 <body>
   <div id="scene" aria-label="可交互的江南私家园林三维场景"></div>
-  <div id="loader"><div class="loader-seal">雨</div><p>一庭烟雨，半卷闲书</p><span role="status" id="progress">正在载入园林脚本</span><div class="load-line"><i></i></div><button id="retry" hidden>重新加载</button><noscript>请启用 JavaScript 后刷新页面。</noscript></div>
+  <div id="loader"><div class="loader-seal">雨</div><p>一庭烟雨，半卷闲书</p><span>正在营造山水 · BUILDING THE GARDEN</span><div class="load-line"><i></i></div></div>
   <header><a class="brand" href="#" aria-label="返回园林全景"><span class="seal">听<br>雨</span><span>山水之间<small>THE SCHOLAR’S GARDEN</small></span></a><div class="top-right"><span class="live-dot"></span><span id="weather-label">雨后 · 薄雾</span><span class="top-rule"></span><button id="help-btn" aria-label="操作帮助">?</button></div></header>
   <section class="intro"><p class="eyebrow">江 南 私 家 园 林　 /　 交 互 典 藏</p><h1>听雨园<span>一池烟水 · 三间闲居</span></h1><p class="intro-copy">循一径苔痕，入半庭烟雨。<br>在梁柱与书卷之间，重访江南日常。</p><div class="intro-line"></div><p class="caption">宋明意境 · 木构三开间 · 雨后山水</p></section>
   <aside class="place-card" id="place-card"><div class="card-top"><span id="place-no">01 / 04</span><span class="card-mark">观 园</span></div><h2 id="place-name">庭院 · 山水相依</h2><p id="place-copy">曲水绕石，疏林映瓦。园无中轴，沿水而居，随步成景。</p><button id="enter-btn">步入堂屋 <span>↗</span></button></aside>
@@ -54,46 +31,5 @@
   <div id="toast" role="status"></div>
   <dialog id="help"><button class="close" id="close-help">×</button><p class="eyebrow">游 园 须 知</p><h2>且把脚步放慢</h2><p>拖动庭院可旋转视角，滚轮拉近细观，右键拖动可平移。</p><p>点击「堂屋 / 书房 / 卧房」抵达室内，点击「入园漫游」后，使用 WASD 或方向键行走，拖动环顾。移动端可用屏幕方向键。</p><p>「揭顶观构」可查看柱、梁、檩、椽的承接与三开间布局。点日夜按钮，欣赏雨后庭院的昼夜变化。</p><div class="help-keys"><span>F 漫游</span><span>R 揭顶</span><span>T 昼夜</span><span>H 帮助</span></div><small>此场景为参考宋明江南民居形制的艺术重构，非特定历史建筑测绘复原。</small></dialog>
   <div id="mobile-move" class="hidden"><button data-key="KeyW">↑</button><div><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div></div>
-  <script data-cfasync="false">
-    (() => {
-      const loader = document.getElementById('loader');
-      const progress = document.getElementById('progress');
-      const retry = document.getElementById('retry');
-      retry.onclick = () => location.reload();
-      let stage = progress.textContent, timer, done = false;
-      function fail(message) {
-        clearTimeout(timer);
-        loader.classList.add('failed');
-        loader.querySelector('p').textContent = '暂时无法入园';
-        progress.textContent = message;
-        retry.hidden = false;
-      }
-      function step(message) {
-        stage = message;
-        clearTimeout(timer);
-        loader.classList.remove('failed');
-        loader.querySelector('p').textContent = '一庭烟雨，半卷闲书';
-        progress.textContent = message;
-        retry.hidden = true;
-        timer = setTimeout(() => fail(stage + '超时。请检查网络或重新加载。'), 45000);
-      }
-      function error(e) {
-        if (done) return;
-        console.error(e);
-        const detail = e.message || String(e);
-        const hint = /WebGL/i.test(detail) ? '请使用支持 WebGL 2 的浏览器并开启硬件加速。' :
-          /脚本/.test(stage) ? '请检查部署包中的脚本文件是否齐全。' : '请重新加载。';
-        fail(stage.replace(/^正在/, '') + '失败。' + hint + ' ' + detail.slice(0,220));
-      }
-      window.gardenBoot = {step, ready() {
-        done = true;
-        clearTimeout(timer);
-        window.removeEventListener('error', error);
-        document.body.classList.add('loaded');
-      }};
-      window.addEventListener('error', error);
-      step(stage);
-      import('./garden-aa9ddf4d16.js').catch(error);
-    })();
-  </script>
+  <script type="module" src="./garden.js"></script>
 </body></html>
